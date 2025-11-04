@@ -69,8 +69,9 @@ class WordPressMCPServer {
 
   async start() {
     rl.on('line', async (line) => {
+      let request = null;
       try {
-        const request = JSON.parse(line);
+        request = JSON.parse(line);
         const response = await this.handleRequest(request);
         console.log(JSON.stringify({
           jsonrpc: "2.0",
